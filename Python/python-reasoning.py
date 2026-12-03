@@ -1,22 +1,21 @@
-"""Example of using a reasoning model (e.g. o1, o3-mini) via the LLM Gateway.
+"""Example of using a reasoning model (e.g. gpt-5.5, claude-opus-5-5) via the LLM Gateway.
 
 Reasoning models think through problems step-by-step before responding.
 They use a 'reasoning' parameter instead of temperature, and do not support:
 temperature, top_p, presence_penalty, frequency_penalty, or logprobs.
-Make sure your .env MODEL value is set to a reasoning-capable model.
+Make sure your .env REASONING_MODEL value is set to a reasoning-capable model
+(see the Reasoning column of the model table in the top-level README).
 """
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# Set the current working directory to the same directory as this file.
-# This ensures the .env file is found regardless of where the script is run from.
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-# Load environment variables (API key, base URL, model name) from the .env file.
-if not load_dotenv(".env"):
+# Load environment variables (API key, base URL, model name) from the .env file
+# next to this script, so it works no matter where you run it from.
+if not load_dotenv(Path(__file__).with_name(".env")):
     print("Unable to load .env file.", file=sys.stderr)
     sys.exit(1)
 

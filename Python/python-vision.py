@@ -8,18 +8,17 @@ The URL example runs automatically. To also run the local file example,
 set image_path to the path of a file on your machine.
 """
 import base64
+import mimetypes
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# Set the current working directory to the same directory as this file.
-# This ensures the .env file is found regardless of where the script is run from.
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-# Load environment variables (API key, base URL, model name) from the .env file.
-if not load_dotenv(".env"):
+# Load environment variables (API key, base URL, model name) from the .env file
+# next to this script, so it works no matter where you run it from.
+if not load_dotenv(Path(__file__).with_name(".env")):
     print("Unable to load .env file.", file=sys.stderr)
     sys.exit(1)
 
@@ -68,6 +67,10 @@ else:
     with open(image_path, 'rb') as image_file:
         imagedata = base64.b64encode(image_file.read()).decode('ascii')
 
+    # The data URI must declare the image type (e.g. image/png, image/jpeg).
+    # Guess it from the file extension, falling back to JPEG if unknown.
+    mime_type = mimetypes.guess_type(image_path)[0] or 'image/jpeg'
+
     response = client.responses.create(
         model=os.environ['MODEL'],
         instructions="As an AI tool specialized in image recognition, you will be given an image and asked to answer a question about it.",
@@ -78,7 +81,7 @@ else:
                     {"type": "input_text", "text": "How many green dots are there?"},
                     {
                         "type": "input_image",
-                        "image_url": f"data:image/jpeg;base64,{imagedata}",
+                        "image_url": f"data:{mime_type};base64,{imagedata}",
                     },
                 ],
             }

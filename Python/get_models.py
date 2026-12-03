@@ -1,39 +1,48 @@
 """List all models available on the LLM Gateway, grouped by provider."""
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# Set the current working directory to the same directory as this file.
-# This ensures the .env file is found regardless of where the script is run from.
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-# Load environment variables (API key, base URL) from the .env file.
-if not load_dotenv(".env"):
+# Load environment variables (API key, base URL) from the .env file
+# next to this script, so it works no matter where you run it from.
+if not load_dotenv(Path(__file__).with_name(".env")):
     print("Unable to load .env file.", file=sys.stderr)
     sys.exit(1)
 
 # Create the OpenAI client pointed at the LLM Gateway base URL.
 client = OpenAI(
-    api_key=os.environ.get("OPENAI_API_KEY"),
-    base_url=os.environ.get("OPENAI_API_BASE"),
+    api_key=os.environ['OPENAI_API_KEY'],
+    base_url=os.environ['OPENAI_API_BASE'],
 )
+
+# Map the first part of a model ID (before the first hyphen) to the company
+# that makes it, e.g. 'claude-opus-5-5' -> 'Anthropic'. Prefixes not listed
+# here are shown as-is, title-cased.
+PROVIDERS = {
+    'gpt': 'OpenAI',
+    'text': 'OpenAI',  # text-embedding-* models
+    'claude': 'Anthropic',
+    'gemini': 'Google',
+    'deepseek': 'DeepSeek',
+    'grok': 'xAI',
+    'kimi': 'Moonshot AI',
+}
 
 # Fetch the full list of models available on the gateway.
 models = client.models.list()
 
-# Group models by provider. Gateway model IDs follow the pattern '<provider>-<name>',
-# so we split on the first hyphen to extract the provider name.
+# Group models by provider.
 groups = {}
 for model in models.data:
     model_id = model.id
     if '-' in model_id:
-        provider, name = model_id.split('-', 1)
-        provider = provider.lstrip('@').title()
+        prefix = model_id.split('-', 1)[0].lstrip('@').lower()
+        provider = PROVIDERS.get(prefix, prefix.title())
     else:
         provider = 'Other'
-        name = model_id
     groups.setdefault(provider, []).append(model_id)
 
 # Print each provider and its models in alphabetical order.

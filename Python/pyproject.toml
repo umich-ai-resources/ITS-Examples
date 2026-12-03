@@ -1,0 +1,27 @@
+[project]
+name = "its-examples-python"
+version = "0.1.0"
+description = "Python examples for the U-M GPT Toolkit API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=3.26.0",  # 3.26+ is required for the Decisions API
+    "python-dotenv",
+    "pydantic",
+    "langchain-openai",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.uv]
+# This folder is a collection of standalone scripts, not an installable package.
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+# Prompt strings in the examples are easier to read on one line.
+ignore = ["E501"]
