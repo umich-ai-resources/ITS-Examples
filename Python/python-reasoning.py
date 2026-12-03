@@ -1,9 +1,10 @@
-"""Example of using a reasoning model (e.g. o1, o3-mini) via the LLM Gateway.
+"""Example of using a reasoning model (e.g. gpt-5.5, claude-opus-5-5) via the LLM Gateway.
 
 Reasoning models think through problems step-by-step before responding.
 They use a 'reasoning' parameter instead of temperature, and do not support:
 temperature, top_p, presence_penalty, frequency_penalty, or logprobs.
-Make sure your .env MODEL value is set to a reasoning-capable model.
+Make sure your .env REASONING_MODEL value is set to a reasoning-capable model
+(see the Reasoning column of the model table in the top-level README).
 """
 import os
 import sys

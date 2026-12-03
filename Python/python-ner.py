@@ -29,7 +29,7 @@ if not load_dotenv(".env"):
 # Create the OpenAI client pointed at the LLM Gateway base URL.
 client = OpenAI(
     api_key=os.environ['OPENAI_API_KEY'],
-    base_url=os.environ.get("OPENAI_API_BASE"),
+    base_url=os.environ['OPENAI_API_BASE'],
 )
 
 

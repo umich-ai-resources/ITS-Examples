@@ -12,14 +12,14 @@ cp .env.example .env
 
 | Variable | Description |
 |----------|-------------|
-| `OPENAI_API_KEY` | Your API key |
-| `OPENAI_API_BASE` | The gateway base URL |
+| `OPENAI_API_KEY` | The **API Key** from your toolkit key page |
+| `OPENAI_API_BASE` | The **Gateway Base URL** from the same page |
 | `MODEL` | Model to use for text examples |
 | `IMAGE_MODEL` | Model to use for image generation (`python-image.py`) |
 | `EMBEDDING_MODEL` | Model to use for embeddings (`python-embeddings.py`) |
-| `REASONING_MODEL` | Model to use for reasoning (`python-.py`) |
+| `REASONING_MODEL` | Model to use for reasoning (`python-reasoning.py`) |
 
-Run `get_models.py` to see all available model names.
+Run `get_models.py` to see all available model names. It asks the gateway's `/models` endpoint, so the list is always current.
 
 ## Examples
 
@@ -35,5 +35,6 @@ Run `get_models.py` to see all available model names.
 | `python-image.py` | Generate an image saved as a PNG |
 | `python-embeddings.py` | Generate text embeddings and learn what they can be used for |
 | `python-reasoning.py` | Reasoning model using the `reasoning.effort` parameter |
-| `python-document.py` | Analyze a PDF via URL or an uploaded local file |
+| `python-document.py` | Analyze a PDF via URL or a base64-encoded local file |
+| `python-websearch.py` | Let the model search the web with the `web_search_preview` tool |
 | `get_models.py` | List all available models grouped by provider |

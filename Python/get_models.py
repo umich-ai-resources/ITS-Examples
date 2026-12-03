@@ -16,24 +16,35 @@ if not load_dotenv(".env"):
 
 # Create the OpenAI client pointed at the LLM Gateway base URL.
 client = OpenAI(
-    api_key=os.environ.get("OPENAI_API_KEY"),
-    base_url=os.environ.get("OPENAI_API_BASE"),
+    api_key=os.environ['OPENAI_API_KEY'],
+    base_url=os.environ['OPENAI_API_BASE'],
 )
+
+# Map the first part of a model ID (before the first hyphen) to the company
+# that makes it, e.g. 'claude-opus-5-5' -> 'Anthropic'. Prefixes not listed
+# here are shown as-is, title-cased.
+PROVIDERS = {
+    'gpt': 'OpenAI',
+    'text': 'OpenAI',  # text-embedding-* models
+    'claude': 'Anthropic',
+    'gemini': 'Google',
+    'deepseek': 'DeepSeek',
+    'grok': 'xAI',
+    'kimi': 'Moonshot AI',
+}
 
 # Fetch the full list of models available on the gateway.
 models = client.models.list()
 
-# Group models by provider. Gateway model IDs follow the pattern '<provider>-<name>',
-# so we split on the first hyphen to extract the provider name.
+# Group models by provider.
 groups = {}
 for model in models.data:
     model_id = model.id
     if '-' in model_id:
-        provider, name = model_id.split('-', 1)
-        provider = provider.lstrip('@').title()
+        prefix = model_id.split('-', 1)[0].lstrip('@').lower()
+        provider = PROVIDERS.get(prefix, prefix.title())
     else:
         provider = 'Other'
-        name = model_id
     groups.setdefault(provider, []).append(model_id)
 
 # Print each provider and its models in alphabetical order.
