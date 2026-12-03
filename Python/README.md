@@ -40,6 +40,7 @@ cp .env.example .env
 | `IMAGE_MODEL` | Model to use for image generation (`python-image.py`) |
 | `EMBEDDING_MODEL` | Model to use for embeddings (`python-embeddings.py`) |
 | `REASONING_MODEL` | Model to use for reasoning (`python-reasoning.py`) |
+| `DECISIONS_MODEL` | Model to use for the Decisions API (`python-decisions.py`); currently only `gpt-6-luna` |
 
 Run `get_models.py` to see all available model names. It asks the gateway's `/models` endpoint, so the list is always current.
 
@@ -59,6 +60,7 @@ Run `get_models.py` to see all available model names. It asks the gateway's `/mo
 | `python-reasoning.py` | Reasoning model using the `reasoning.effort` parameter |
 | `python-document.py` | Analyze a PDF via URL or a base64-encoded local file |
 | `python-websearch.py` | Let the model search the web with the `web_search_preview` tool |
+| `python-decisions.py` | Get typed yes/no, category, and rating answers with the Decisions API |
 | `get_models.py` | List all available models grouped by provider |
 
 ## For maintainers
