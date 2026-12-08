@@ -6,17 +6,15 @@ The Pydantic model defines the schema; model_validate_json() validates the resul
 """
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel
 
-# Set the current working directory to the same directory as this file.
-# This ensures the .env file is found regardless of where the script is run from.
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-# Load environment variables (API key, base URL, model name) from the .env file.
-if not load_dotenv(".env"):
+# Load environment variables (API key, base URL, model name) from the .env file
+# next to this script, so it works no matter where you run it from.
+if not load_dotenv(Path(__file__).with_name(".env")):
     print("Unable to load .env file.", file=sys.stderr)
     sys.exit(1)
 
